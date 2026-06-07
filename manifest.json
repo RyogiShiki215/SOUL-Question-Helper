@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "SOUL Question Helper",
+  "version": "2.0.0",
+  "description": "Draft study answers for SOUL-style quiz pages. Other webpage formats are best-effort and not guaranteed.",
+  "permissions": ["activeTab", "storage", "scripting", "proxy", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "SOUL Question Helper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config-crypto.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

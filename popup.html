@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOUL Question Helper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <h1 data-i18n="title">题目助手</h1>
+          <p data-i18n="subtitle">学习辅助 · 手动填入</p>
+        </div>
+        <span class="mini-badge" aria-hidden="true">
+          <span class="mini-badge-core">
+            <svg class="mini-glyph" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+              <path d="M5 3v4"></path>
+              <path d="M19 17v4"></path>
+              <path d="M3 5h4"></path>
+              <path d="M17 19h4"></path>
+            </svg>
+          </span>
+        </span>
+      </header>
+
+      <label>
+        <span data-i18n="provider">协议</span>
+        <select id="provider">
+          <option value="openai" data-i18n="openaiProtocol">OpenAI 协议</option>
+          <option value="gemini" data-i18n="geminiProtocol">Gemini 协议</option>
+          <option value="anthropic" data-i18n="anthropicProtocol">Anthropic 协议</option>
+        </select>
+      </label>
+
+      <label>
+        <span>API Key</span>
+        <div class="secret-field">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="sk-..." />
+          <button id="toggleApiKey" class="secret-toggle" type="button" data-i18n-title="showApiKey" title="显示 API Key" aria-label="显示 API Key" aria-pressed="false">
+            <svg class="eye" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+              <circle cx="12" cy="12" r="2.6"></circle>
+            </svg>
+            <svg class="eye-off" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M3 3l18 18"></path>
+              <path d="M10.6 10.6a2.6 2.6 0 0 0 2.8 2.8"></path>
+              <path d="M7 7.7C4.2 9.4 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.7-.3 3.8-.8"></path>
+              <path d="M17.2 15.1c2.6-1.6 4.3-3.1 4.3-3.1s-3.5-6-9.5-6c-.9 0-1.8.1-2.6.4"></path>
+            </svg>
+          </button>
+        </div>
+      </label>
+
+      <label>
+        <span data-i18n="baseUrl">地址</span>
+        <input id="baseUrl" type="url" placeholder="https://api.example.com/v1" />
+      </label>
+
+      <label>
+        <span class="field-label">
+          <span data-i18n="endpointPath">端点路径</span>
+          <span class="optional-badge" data-i18n="optionalBadge">可选</span>
+        </span>
+        <input id="endpointPath" type="text" data-i18n-placeholder="endpointPathPlaceholder" placeholder="可选：留空则按协议使用默认路径" />
+        <small class="field-help" data-i18n="endpointPathHelp">留空则按当前协议使用默认端点路径。</small>
+      </label>
+
+      <label>
+        <span class="field-label">
+          <span data-i18n="proxyUrl">代理转发 / SOCKS URL</span>
+          <span class="optional-badge" data-i18n="optionalBadge">可选</span>
+        </span>
+        <div class="field-with-action">
+          <input id="proxyUrl" type="url" data-i18n-placeholder="proxyPlaceholder" placeholder="可选：转发端点，或 socks5://127.0.0.1:1080" />
+          <button id="testProxy" class="small-action" type="button" data-i18n="testShort" data-i18n-title="testProxy" title="测试代理连通性">测试</button>
+        </div>
+        <small class="field-help" data-i18n="proxyHelp">没有代理时留空；支持转发地址或 socks5://127.0.0.1:1080。</small>
+      </label>
+
+      <div class="model-row">
+        <label>
+          <span data-i18n="model">模型</span>
+          <select id="model"></select>
+        </label>
+        <button id="fetchModels" class="secondary icon-btn" data-i18n-title="fetchModels" title="拉取模型" type="button">↻</button>
+        <button id="testModel" class="small-action" type="button" data-i18n="testShort" data-i18n-title="testModel" title="测试当前模型">测试</button>
+      </div>
+
+      <label>
+        <span class="field-label">
+          <span data-i18n="customModel">自定义模型</span>
+          <span class="optional-badge" data-i18n="optionalBadge">可选</span>
+        </span>
+        <input id="customModel" type="text" data-i18n-placeholder="customModelPlaceholder" placeholder="留空则使用上方模型" />
+        <small class="field-help" data-i18n="customModelHelp">留空则使用上方选择的模型。</small>
+      </label>
+
+      <label>
+        <span data-i18n="outputMode">默认动作</span>
+        <select id="outputMode">
+          <option value="review" data-i18n="reviewMode">先看答案和解释</option>
+          <option value="fill" data-i18n="fillMode">分析后直接填入</option>
+          <option value="autoNext" data-i18n="autoNextMode">分析后填入并自动下一页</option>
+        </select>
+      </label>
+
+      <label>
+        <span data-i18n="systemPrompt">系统提示词</span>
+        <textarea id="systemPrompt" rows="4"></textarea>
+      </label>
+
+      <footer>
+        <button id="save" type="button" data-i18n="save">保存设置</button>
+        <button id="openPanel" type="button" class="secondary" data-i18n="openPanel">打开面板</button>
+        <button id="openOptions" type="button" class="secondary" data-i18n="settings">设置</button>
+      </footer>
+
+      <p id="status" role="status"></p>
+    </main>
+
+    <script src="config-crypto.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
